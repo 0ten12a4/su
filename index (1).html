@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ôn tập Lịch sử 12</title>
+<meta name="claude:search" content="Trang ôn luyện đề cương cuối học kì I môn Lịch sử 12 với 109 câu trắc nghiệm và 4 câu Đúng/Sai, từ Cách mạng tháng Tám 1945 đến đấu tranh bảo vệ Tổ quốc sau 1975. Người học chọn ôn theo bài hoặc theo dạng câu, bật đảo câu hỏi và đảo đáp án, làm bài kiểu Quizizz với ô màu, điểm thưởng, chuỗi đúng, lời giải thích và vòng làm lại câu sai. Giao diện kiểu tranh cổ động đỏ vàng với mặt trời tỏa tia.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Lalezar&display=swap" rel="stylesheet">
+<style>
+/* VOICE: loud, joyful study game — a classroom quiz show, not a textbook.
+   IDEA: a Vietnamese propaganda poster (tranh cổ động): red field, golden sun rays, a star, a march of years.
+   PICTURE: a rotating sunburst with a star over a timeline ribbon 1945 → 1954 → 1975 → nay.
+   COLOUR and TYPE: poster red, sun yellow, teal, cobalt; Lalezar for shouts, Be Vietnam Pro for reading.
+   LAYOUT: poster hero, lesson cards as stops on the timeline, quiz in one column with a sticky progress strip. */
+:root{color-scheme:light dark;--bg:light-dark(#fff4e8,#170f0e);--card:light-dark(#ffffff,#24191a);--ink:light-dark(#2a1210,#f7e9e4);--mute:light-dark(#7d5b55,#c4a59e);--line:light-dark(#f1d8c8,#3a2a29);--red:#e5322a;--red2:#b8201a;--sun:#ffc531;--teal:#11a39a;--blue:#2f6be0;--ok:#1aa260;--bad:#e5322a}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Be Vietnam Pro",system-ui,sans-serif;overflow-x:clip}
+button{font:inherit;cursor:pointer;border:0;color:inherit}button:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.disp{font-family:Lalezar,"Be Vietnam Pro",sans-serif;font-weight:400;letter-spacing:.3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.gate[hidden]{display:none}.gate{position:fixed;inset:0;z-index:100;background:var(--red);display:grid;place-items:center;padding:20px}
+.gate form{background:var(--card);border-radius:22px;padding:28px 24px;width:min(400px,100%);text-align:center;box-shadow:0 12px 0 var(--red2)}
+.gate h2{margin:0 0 6px;font-size:32px;line-height:1.1}.gate p{margin:0 0 16px;color:var(--mute)}
+.gate input{width:100%;font:inherit;font-size:17px;padding:13px;border-radius:14px;border:3px solid var(--line);background:var(--bg);color:var(--ink);text-align:center}
+.gate input:focus{outline:none;border-color:var(--sun)}
+.gate button{width:100%;margin-top:12px;background:var(--red);color:#fff;font-weight:800;font-size:17px;padding:13px;border-radius:14px;box-shadow:0 5px 0 var(--red2)}
+.gate .err{color:var(--bad);font-weight:700;min-height:22px;margin-top:10px}
+.shake{animation:sh .35s}@keyframes sh{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+</style>
+<div class="gate" id="gate" hidden role="dialog" aria-modal="true" aria-labelledby="gateT"><form id="gateF" autocomplete="off">
+  <h2 class="disp" id="gateT">Nhập mật khẩu</h2><p>Trang ôn tập này cần mật khẩu để sử dụng.</p>
+  <input type="password" id="gateI" placeholder="Mật khẩu" aria-label="Mật khẩu">
+  <button type="submit">Vào ôn tập</button><div class="err" id="gateE" aria-live="polite"></div>
+</form></div>
+<div id="app" inert aria-hidden="true">
+
+<style>
+.top{position:sticky;top:0;z-index:6;background:var(--red);color:#fff;padding:10px max(4vw,16px);display:flex;align-items:center;gap:10px;flex-wrap:wrap;box-shadow:0 3px 0 var(--red2)}
+.top h1{margin:0;font-size:24px;line-height:1}.top .sp{flex:1}
+.chip{background:#ffffff26;border-radius:999px;padding:6px 12px;font-size:14px;font-weight:700;white-space:nowrap;display:inline-flex;align-items:center;gap:6px}
+.chip.sun{background:var(--sun);color:#3a1b00}
+.ghost{background:#ffffff26;border-radius:12px;padding:8px 14px;font-weight:700;min-height:40px;color:#fff}
+.chip svg{width:16px;height:16px}
+@media(max-width:600px){.top h1{font-size:19px}.top{gap:6px}.chip{padding:5px 9px;font-size:13px}}
+</style>
+<header class="top"><h1 class="disp">Lịch sử 12 · Ôn tập HK I</h1><span class="sp"></span>
+  <span class="chip" id="hdrInfo">113 câu · Bài 6–9</span>
+  <span class="chip sun" id="ptsChip" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2l2.9 6.9 7.1.6-5.4 4.7 1.7 7-6.3-3.9-6.3 3.9 1.7-7L2 9.5l7.1-.6z"/></svg><span id="pts">0</span></span>
+  <span class="chip" id="stkChip" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#ffc531" d="M12 2c1 4 6 6 6 12a6 6 0 0 1-12 0c0-3 2-5 3-6 0 2 1 3 2 3 0-4 1-6 1-9z"/></svg><span id="stk">0</span></span>
+  <button class="ghost" id="homeBtn" hidden>Trang chủ</button></header>
+
+<style>
+.hero{background:var(--red);color:#fff;position:relative;overflow:hidden;padding:30px max(4vw,16px) 92px}
+.hero .in{max-width:1080px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:24px;align-items:center;position:relative;z-index:1}
+.hero h2{font-size:clamp(38px,6vw,64px);line-height:1;margin:0 0 12px;color:var(--sun);text-shadow:0 4px 0 var(--red2);text-wrap:balance}
+.hero p{margin:0;max-width:50ch;color:#ffe3dc;font-size:17px}
+.stats{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.stats span{background:#fff;color:var(--red2);border-radius:14px;padding:8px 14px;font-weight:800;box-shadow:0 4px 0 var(--red2)}
+.stats b{font-family:Lalezar,sans-serif;font-weight:400;font-size:22px;margin-right:4px}
+.poster{width:100%;height:auto;display:block}
+.rays{transform-origin:200px 170px;animation:spin 60s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}
+@media(max-width:720px){.hero .in{grid-template-columns:1fr}.poster{max-width:440px;margin:0 auto}}
+</style>
+<section id="home">
+<div class="hero"><div class="in">
+  <div><h2 class="disp">Học sử như chơi game!</h2>
+    <p>Bốn chặng đường từ Cách mạng tháng Tám đến bảo vệ Tổ quốc. Trả lời nhanh, gom điểm, giữ chuỗi đúng. Câu nào sai sẽ quay lại cho đến khi bạn làm đúng.</p>
+    <div class="stats"><span><b>109</b>trắc nghiệm</span><span><b>4</b>câu Đúng/Sai</span><span><b>4</b>bài</span></div></div>
+  <svg class="poster" viewBox="0 0 400 300" aria-hidden="true" id="poster"></svg>
+</div></div>
+
+<style>
+.setup{max-width:1080px;margin:-60px auto 0;padding:0 max(4vw,16px) 120px;position:relative;z-index:2}
+.panel{background:var(--card);border-radius:24px;padding:22px;box-shadow:0 10px 0 light-dark(#f0cdb8,#0c0707),0 20px 40px #6a100b22}
+.tabs{display:flex;gap:6px;background:var(--bg);border-radius:16px;padding:6px;margin-bottom:18px}
+.tabs button{flex:1;padding:12px;border-radius:12px;font-weight:800;color:var(--mute);min-height:48px;background:transparent}
+.tabs button[aria-selected=true]{background:var(--sun);color:#3a1b00;box-shadow:0 4px 0 #d79a00}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px}
+.opt{position:relative;text-align:left;border-radius:20px;padding:16px 16px 14px;min-height:130px;display:flex;flex-direction:column;gap:4px;color:#fff;box-shadow:0 6px 0 #0003;transition:transform .15s}
+.opt:hover{transform:translateY(-3px) rotate(-.6deg)}
+.opt .yr{font-family:Lalezar,sans-serif;font-size:30px;line-height:1}
+.opt b{font-size:16px}.opt small{opacity:.9;font-size:13.5px;line-height:1.35}
+.opt .n{margin-top:auto;align-self:flex-start;background:#ffffff33;border-radius:99px;padding:3px 10px;font-weight:800;font-size:13px}
+.opt[aria-pressed=true]{outline:4px solid var(--ink);outline-offset:3px}
+.opt[aria-pressed=true]::after{content:"✓";position:absolute;top:10px;right:12px;width:30px;height:30px;border-radius:50%;background:#fff;color:var(--ink);display:grid;place-items:center;font-weight:900}
+.c0{background:var(--red)}.c1{background:var(--sun);color:#3a1b00}.c2{background:var(--teal)}.c3{background:var(--blue)}.c4{background:light-dark(#2a1210,#f7e9e4);color:light-dark(#fff,#2a1210)}
+.row{display:flex;flex-wrap:wrap;gap:12px 22px;align-items:center;margin-top:22px;padding-top:18px;border-top:2px dashed var(--line)}
+.sw{display:flex;align-items:center;gap:10px;font-weight:700;cursor:pointer;min-height:44px}
+.sw input{position:absolute;opacity:0}.sw span{width:52px;height:30px;border-radius:99px;background:var(--line);position:relative;transition:.2s;flex:none}
+.sw span::after{content:"";position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;transition:.2s;box-shadow:0 2px 3px #0004}
+.sw input:checked+span{background:var(--teal)}.sw input:checked+span::after{left:25px}
+.sw input:focus-visible+span{outline:3px solid var(--sun);outline-offset:2px}
+select{font:inherit;font-size:16px;padding:10px 12px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--ink);min-height:44px}
+.go{margin-left:auto;background:var(--red);color:#fff;font-weight:800;font-size:19px;padding:14px 30px;border-radius:16px;min-height:56px;box-shadow:0 6px 0 var(--red2)}
+.go:active{transform:translateY(4px);box-shadow:0 2px 0 var(--red2)}.go:disabled{opacity:.45;cursor:not-allowed}
+.note{color:var(--mute);font-size:13.5px;margin:14px 0 0}
+@media(max-width:700px){.go{width:100%;margin-left:0}}
+</style>
+<div class="setup"><div class="panel">
+  <div class="tabs" role="tablist"><button role="tab" aria-selected="true" data-tab="bai">Ôn theo từng bài</button><button role="tab" aria-selected="false" data-tab="dang">Trắc nghiệm / Đúng–Sai riêng</button></div>
+  <div class="grid" id="choices"></div>
+  <div class="row">
+    <label class="sw"><input type="checkbox" id="shQ"><span></span>Đảo câu hỏi</label>
+    <label class="sw"><input type="checkbox" id="shA"><span></span>Đảo câu trả lời</label>
+    <label class="sw">Số câu <select id="limit"><option value="0">Tất cả</option><option>10</option><option>20</option><option>40</option></select></label>
+    <button class="go disp" id="start" disabled>Bắt đầu!</button>
+  </div>
+  <p class="note">Đáp án và lời giải thích lấy theo bảng đáp án đề cương Lịch sử 12. Câu Đúng/Sai chỉ tính đúng khi cả 4 ý đều đúng.</p>
+</div></div>
+</section>
+
+<style>
+#quiz{display:none;max-width:980px;margin:0 auto;padding:22px max(4vw,16px) 150px}
+.qmeta{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
+.tag{font-size:13px;font-weight:800;padding:5px 12px;border-radius:99px;background:var(--card);border:2px solid var(--line);color:var(--mute)}
+.tag.hot{background:var(--sun);border-color:var(--sun);color:#3a1b00}.tag.b{background:var(--red);border-color:var(--red);color:#fff}
+.card{background:var(--card);border-radius:24px;padding:clamp(18px,3vw,30px);box-shadow:0 8px 0 light-dark(#f0cdb8,#0c0707);position:relative}
+.stem p{margin:0 0 10px;font-size:18px;font-weight:600}.stem p:last-child{margin:0}
+.stem p.src{font-size:14px;font-weight:500;color:var(--mute);font-style:italic}
+.stem p.quote{font-weight:500;font-size:16.5px;background:var(--bg);border-left:5px solid var(--sun);padding:12px 14px;border-radius:0 12px 12px 0}
+.ans{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:18px}
+.tile{position:relative;text-align:left;color:#fff;border-radius:18px;padding:18px 18px 18px 62px;min-height:92px;font-size:16.5px;font-weight:700;box-shadow:0 6px 0 #0000003a;transition:transform .12s,opacity .2s}
+.tile:hover:not(:disabled){transform:translateY(-3px)}.tile:active:not(:disabled){transform:translateY(3px);box-shadow:0 2px 0 #0003}
+.tile .k{position:absolute;left:14px;top:16px;width:34px;height:34px;border-radius:10px;background:#ffffff38;display:grid;place-items:center;font-family:Lalezar,sans-serif;font-size:20px}
+.tile:nth-child(1){background:var(--red)}.tile:nth-child(2){background:var(--sun);color:#3a1b00}.tile:nth-child(3){background:var(--teal)}.tile:nth-child(4){background:var(--blue)}
+.tile:disabled{cursor:default}.tile.dim{opacity:.3}
+.tile.ok{outline:5px solid var(--ok);outline-offset:3px;animation:pop .35s}.tile.bad{outline:5px dashed var(--ink);outline-offset:3px}
+@keyframes pop{50%{transform:scale(1.04)}}
+.tile .mk{position:absolute;right:12px;top:10px;width:30px;height:30px;border-radius:50%;background:#fff;color:var(--ok);display:grid;place-items:center;font-weight:900}
+.tile.bad .mk{color:var(--bad)}
+.tf{margin-top:18px;display:flex;flex-direction:column;gap:12px}
+.st{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;background:var(--bg);border-radius:16px;padding:14px;border:3px solid transparent}
+.st .tx{font-size:16px;font-weight:600}.st .tx b{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:8px;background:var(--red);color:#fff;margin-right:8px;font-family:Lalezar,sans-serif;font-weight:400}
+.st.ok{border-color:var(--ok)}.st.bad{border-color:var(--bad)}
+.st .why{grid-column:1/-1;font-size:14.5px;color:var(--mute);border-top:2px dashed var(--line);padding-top:8px}
+.st .why strong{color:var(--ink)}
+.ds{display:flex;gap:8px}.ds button{min-width:72px;min-height:46px;border-radius:12px;font-weight:800;background:var(--card);border:3px solid var(--line)}
+.ds button.on[data-v="1"]{background:var(--teal);border-color:var(--teal);color:#fff}.ds button.on[data-v="0"]{background:var(--red);border-color:var(--red);color:#fff}
+.ds button:disabled{cursor:default}.ds button.key{box-shadow:0 0 0 3px var(--ok)}
+.fb{margin-top:18px;border-radius:16px;padding:14px 16px;display:none}
+.fb.ok,.fb.bad{display:block}.fb.ok{background:light-dark(#dff7ea,#10301f)}.fb.bad{background:light-dark(#ffe3df,#3a1513)}
+.fb .h{font-family:Lalezar,sans-serif;font-size:24px;line-height:1.1}.fb.ok .h{color:var(--ok)}.fb.bad .h{color:var(--bad)}
+.fb .e{margin-top:4px;font-size:15.5px}
+.act{display:flex;gap:10px;justify-content:flex-end;margin-top:18px;flex-wrap:wrap}
+.btn{background:var(--ink);color:var(--bg);font-weight:800;padding:12px 24px;border-radius:14px;min-height:50px;box-shadow:0 5px 0 #0004}
+.btn.sun{background:var(--sun);color:#3a1b00;box-shadow:0 5px 0 #d79a00}.btn.alt{background:var(--card);color:var(--ink);border:3px solid var(--line);box-shadow:none}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.plus{position:absolute;right:24px;top:-14px;background:var(--sun);color:#3a1b00;font-family:Lalezar,sans-serif;font-size:22px;padding:2px 12px;border-radius:12px;box-shadow:0 4px 0 #d79a00;animation:up 1s forwards;pointer-events:none}
+@keyframes up{to{transform:translateY(-30px);opacity:0}}
+.conf{position:fixed;width:10px;height:14px;z-index:50;pointer-events:none;animation:fall 1s ease-out forwards}
+@keyframes fall{to{transform:translate(var(--dx),var(--dy)) rotate(540deg);opacity:0}}
+@media(max-width:600px){.ans{grid-template-columns:1fr}.st{grid-template-columns:1fr}.ds button{flex:1}}
+</style>
+<main id="quiz">
+  <div class="qmeta" id="qmeta"></div>
+  <article class="card" id="card"><div class="stem" id="stem"></div><div id="answers"></div><div class="fb" id="fb"></div>
+    <div class="act"><button class="btn alt" id="backFront" hidden>Về câu đang làm</button><button class="btn sun" id="check" hidden>Kiểm tra</button><button class="btn" id="next" hidden>Câu tiếp →</button></div>
+  </article>
+</main>
+
+<style>
+.dock{position:fixed;left:0;right:0;bottom:0;background:var(--red);padding:10px max(3vw,12px) calc(10px + env(safe-area-inset-bottom));display:none;z-index:5;box-shadow:0 -3px 0 var(--red2)}
+.dock .lab{display:flex;justify-content:space-between;color:#fff;font-size:13px;font-weight:700;margin-bottom:6px;gap:10px}
+.meter{height:8px;background:#ffffff33;border-radius:9px;overflow:hidden;margin-bottom:8px}.meter i{display:block;height:100%;background:var(--sun);width:0;transition:width .3s}
+.strip{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px}
+.strip button{flex:none;min-width:40px;height:40px;padding:0 6px;border-radius:11px;background:#ffffff26;color:#fff;font-size:13px;font-weight:800}
+.strip button.ok{background:var(--ok)}.strip button.bad{background:#2a1210}
+.strip button.cur{box-shadow:0 0 0 3px var(--sun)}.strip button.view{box-shadow:0 0 0 3px #fff}
+.strip button:disabled{opacity:.35;cursor:not-allowed}
+</style>
+<nav class="dock" id="dock" aria-label="Tiến trình"><div class="lab"><span id="dockL"></span><span id="dockR"></span></div><div class="meter"><i id="meter"></i></div><div class="strip" id="strip"></div></nav>
+
+<style>
+#sum{display:none;max-width:980px;margin:0 auto;padding:22px max(4vw,16px) 120px}
+.res{display:grid;grid-template-columns:auto minmax(0,1fr);gap:24px;align-items:center}
+.ring{width:160px;height:160px}
+.res h2{font-size:clamp(34px,5vw,48px);line-height:1;margin:0 0 6px;color:var(--red)}
+.bad3{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}.bad3 span{border-radius:12px;padding:8px 12px;font-weight:800;font-size:14px;color:#fff}
+.wl{margin-top:22px}.wl h3{margin:0 0 10px;font-size:20px}
+.wi{display:flex;gap:10px;padding:10px 0;border-top:2px dashed var(--line);font-size:15px}.wi b{flex:none;color:var(--red);width:120px}
+.wi span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;color:var(--mute)}
+@media(max-width:560px){.res{grid-template-columns:1fr;justify-items:center;text-align:center}.bad3{justify-content:center}.wi b{width:90px}}
+</style>
+<section id="sum"><div class="card">
+  <div class="res"><svg class="ring" viewBox="0 0 120 120" id="ring"></svg><div><h2 class="disp" id="sumT"></h2><div id="sumP" style="color:var(--mute)"></div><div class="bad3" id="sumS"></div></div></div>
+  <div class="act" id="sumA"></div><div class="wl" id="wl"></div>
+</div></section>
+</div>
+
+<script>
+{
+/* ===== ĐỔI MẬT KHẨU Ở DÒNG NGAY DƯỚI ĐÂY (giữ nguyên hai dấu nháy '') =====
+   Để trống ('') thì không hiện hộp mật khẩu, ai mở trang cũng dùng được ngay. */
+const MAT_KHAU = '';
+/* ========================================================================== */
+const $=id=>document.getElementById(id);
+const LESSONS=[{b:6,yr:'1945',t:'Cách mạng tháng Tám năm 1945'},{b:7,yr:'1945–1954',t:'Kháng chiến chống thực dân Pháp'},{b:8,yr:'1954–1975',t:'Kháng chiến chống Mỹ, cứu nước'},{b:9,yr:'Sau 4/1975',t:'Đấu tranh bảo vệ Tổ quốc'}];
+let DATA=null,tab='bai',pick=null,S=null;
+const store={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+$('shQ').checked=store.get('su_shQ',true);$('shA').checked=store.get('su_shA',true);
+$('shQ').onchange=e=>store.set('su_shQ',e.target.checked);$('shA').onchange=e=>store.set('su_shA',e.target.checked);
+
+// poster: sun rays, star, timeline ribbon
+(()=>{let r='';for(let i=0;i<24;i++){const a=i*15*Math.PI/180,b=(i*15+7)*Math.PI/180;r+=`<path d="M200 170 L${200+400*Math.cos(a)} ${170+400*Math.sin(a)} L${200+400*Math.cos(b)} ${170+400*Math.sin(b)}Z" fill="#ffc531" opacity="${i%2?.16:.28}"/>`}
+ const st=[];for(let i=0;i<10;i++){const rr=i%2?28:70,a=-Math.PI/2+i*Math.PI/5;st.push((200+rr*Math.cos(a)).toFixed(1)+','+(150+rr*Math.sin(a)).toFixed(1))}
+ const yrs=['1945','1954','1975','Nay'];let tl='<rect x="10" y="246" width="380" height="40" rx="20" fill="#b8201a"/><rect x="10" y="242" width="380" height="40" rx="20" fill="#fff"/>';
+ yrs.forEach((y,i)=>{const x=38+i*92;tl+=`<circle cx="${x}" cy="262" r="9" fill="${['#e5322a','#ffc531','#11a39a','#2f6be0'][i]}"/><text x="${x+14}" y="268" font-family="Lalezar,sans-serif" font-size="18" fill="#2a1210">${y}</text>`});
+ $('poster').innerHTML=`<defs><clipPath id="cp"><rect width="400" height="300" rx="24"/></clipPath></defs><g clip-path="url(#cp)"><g class="rays">${r}</g></g><circle cx="200" cy="150" r="96" fill="#ffc531"/><circle cx="200" cy="150" r="96" fill="none" stroke="#fff" stroke-width="6" opacity=".6"/><polygon points="${st.join(' ')}" fill="#e5322a"/><polygon points="${st.join(' ')}" fill="none" stroke="#b8201a" stroke-width="4" stroke-linejoin="round"/>${tl}`})();
+
+const cnt=f=>DATA?DATA.filter(f).length:0;
+function renderChoices(){
+  let items;
+  if(tab==='bai')items=[{id:'all',yr:'Tất cả',t:'Cả 4 bài',s:'Trộn toàn bộ đề cương',f:q=>true,c:'c4'},...LESSONS.map((l,i)=>({id:'b'+l.b,yr:l.yr,t:'Bài '+l.b,s:l.t,f:q=>q.b===l.b,c:'c'+i}))];
+  else items=[{id:'mc',yr:'A B C D',t:'Trắc nghiệm',s:'Chọn 1 trong 4 đáp án',f:q=>q.t==='mc',c:'c0'},{id:'tf',yr:'Đ / S',t:'Đúng / Sai',s:'Đọc tư liệu, xét 4 ý',f:q=>q.t==='tf',c:'c2'}];
+  $('choices').innerHTML=items.map(it=>`<button class="opt ${it.c}" data-id="${it.id}" aria-pressed="${!!(pick&&pick.id===it.id)}"><span class="yr">${it.yr}</span><b>${it.t}</b><small>${it.s}</small><span class="n">${DATA?cnt(it.f)+' câu':'…'}</span></button>`).join('');
+  $('choices').querySelectorAll('.opt').forEach((b,i)=>b.onclick=()=>{pick=items[i];renderChoices();$('start').disabled=!DATA});
+}
+document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{tab=b.dataset.tab;pick=null;$('start').disabled=true;document.querySelectorAll('.tabs button').forEach(x=>x.setAttribute('aria-selected',x===b));renderChoices()});
+
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const perm=()=>$('shA').checked?shuffle([0,1,2,3]):[0,1,2,3];
+const mkItem=q=>({q,ord:perm(),ans:q.t==='tf'?[null,null,null,null]:null,done:false,ok:false});
+function show(id){['home','quiz','sum'].forEach(x=>$(x).style.display=x===id?'block':'none');$('dock').style.display=id==='quiz'?'block':'none';$('homeBtn').hidden=id==='home';$('ptsChip').hidden=$('stkChip').hidden=id==='home';window.scrollTo(0,0)}
+function begin(list,label){S={label,mode:'main',items:list.map(mkItem),idx:0,pool:list,firstWrong:null,pts:0,stk:0,best:0};show('quiz');render()}
+$('start').onclick=()=>{if(!pick||!DATA)return;let list=DATA.filter(pick.f);if($('shQ').checked)list=shuffle(list);const lim=+$('limit').value;if(lim)list=list.slice(0,lim);begin(list,pick.t==='Cả 4 bài'?'Cả 4 bài':pick.t)};
+$('homeBtn').onclick=()=>{S=null;show('home');$('hdrInfo').textContent=(DATA?DATA.length:113)+' câu · Bài 6–9'};
+
+const front=()=>{const i=S.items.findIndex(x=>!x.done);return i<0?S.items.length:i};
+const paraCls=p=>/^\(.*\)\.?$/.test(p)?'src':/^[“"]/.test(p)?'quote':'';
+function render(){
+  const it=S.items[S.idx],q=it.q,fr=front(),lock=it.done;
+  $('hdrInfo').textContent=S.mode==='main'?S.label:'Vòng làm lại';
+  $('pts').textContent=S.pts;$('stk').textContent=S.stk;
+  $('qmeta').innerHTML=(S.mode==='redeem'?'<span class="tag hot">Làm lại</span>':'')+`<span class="tag b">Bài ${q.b}</span><span class="tag">${q.lab}</span><span class="tag">${q.t==='tf'?'Đúng / Sai':'Trắc nghiệm'}</span>`;
+  $('stem').innerHTML=q.s.map(p=>`<p class="${paraCls(p)}">${p}</p>`).join('');
+  const A=$('answers');
+  if(q.t==='mc'){A.className='ans';A.innerHTML=it.ord.map((oi,k)=>{const o=q.o[oi];let c='',mk='';
+      if(lock){if(o.l===q.a){c='ok';mk='<span class="mk">✓</span>'}else if(it.ans===oi){c='bad';mk='<span class="mk">✗</span>'}else c='dim'}
+      return `<button class="tile ${c}" data-oi="${oi}" ${lock?'disabled':''}><span class="k">${'ABCD'[k]}</span>${o.h}${mk}</button>`}).join('');
+    A.querySelectorAll('.tile').forEach(b=>b.onclick=e=>answerMC(+b.dataset.oi,b))}
+  else{A.className='tf';A.innerHTML=it.ord.map((oi,k)=>{const o=q.o[oi],v=it.ans[oi],key=q.a[oi];const c=lock?(v===key?'ok':'bad'):'';
+      const bt=(val,lab)=>`<button data-oi="${oi}" data-v="${val}" class="${v===!!val?'on':''} ${lock&&key===!!val?'key':''}" ${lock?'disabled':''}>${lab}</button>`;
+      return `<div class="st ${c}"><div class="tx"><b>${'abcd'[k]}</b>${o.h}</div><div class="ds">${bt(1,'Đúng')}${bt(0,'Sai')}</div>${lock?`<div class="why"><strong>${key?'Đúng':'Sai'}.</strong> ${q.e[oi]}</div>`:''}</div>`}).join('');
+    A.querySelectorAll('.ds button').forEach(b=>b.onclick=()=>{it.ans[+b.dataset.oi]=b.dataset.v==='1';render()})}
+  const fb=$('fb');fb.className='fb';
+  if(lock){fb.className='fb '+(it.ok?'ok':'bad');
+    if(q.t==='mc'){const k=it.ord.findIndex(oi=>q.o[oi].l===q.a);fb.innerHTML=`<div class="h">${it.ok?'Chính xác!':'Chưa đúng, đáp án là '+'ABCD'[k]}</div><div class="e">${q.e}</div>`}
+    else{const n=q.a.filter((v,i)=>v===it.ans[i]).length;fb.innerHTML=`<div class="h">${it.ok?'Chính xác cả 4 ý!':'Đúng '+n+'/4 ý'}</div><div class="e">Xem lời giải thích dưới từng ý. Nút có viền xanh là đáp án đúng.</div>`}}
+  $('check').hidden=!(q.t==='tf'&&!lock);$('check').disabled=q.t==='tf'&&it.ans.some(v=>v===null);
+  $('next').hidden=!(lock&&S.idx>=fr-1);$('next').textContent=fr>=S.items.length?'Xem kết quả →':'Câu tiếp →';
+  $('backFront').hidden=!(lock&&S.idx<fr-1);
+  dock();
+}
+function dock(){const fr=front(),n=S.items.length,ok=S.items.filter(x=>x.done&&x.ok).length,dn=S.items.filter(x=>x.done).length;
+  $('dockL').textContent=S.mode==='main'?`Đã làm ${dn}/${n}`:`Vòng làm lại · còn ${n-dn} câu chờ`;$('dockR').textContent=`Đúng ${ok}`;
+  $('meter').style.width=(n?dn/n*100:0)+'%';
+  $('strip').innerHTML=S.items.map((x,i)=>`<button data-i="${i}" class="${x.done?(x.ok?'ok':'bad'):''} ${i===fr?'cur':''} ${i===S.idx?'view':''}" ${i>fr?'disabled':''} aria-label="${x.q.lab}, bài ${x.q.b}">${S.mode==='main'?i+1:x.q.b+'.'+x.q.n}</button>`).join('');
+  $('strip').querySelectorAll('button').forEach(b=>b.onclick=()=>{S.idx=+b.dataset.i;render();window.scrollTo(0,0)});
+  const v=$('strip').children[S.idx];if(v)v.scrollIntoView({block:'nearest',inline:'center'});
+}
+function celebrate(el){const r=(el||$('card')).getBoundingClientRect(),cols=['#e5322a','#ffc531','#11a39a','#2f6be0','#fff'];
+  for(let i=0;i<22;i++){const d=document.createElement('i');d.className='conf';d.style.left=(r.left+r.width/2)+'px';d.style.top=(r.top+r.height/2)+'px';d.style.background=cols[i%5];d.style.setProperty('--dx',(Math.random()*320-160)+'px');d.style.setProperty('--dy',(Math.random()*-220-40)+'px');document.body.appendChild(d);setTimeout(()=>d.remove(),1000)}}
+function finish(it,ok,el){it.done=true;it.ok=ok;
+  if(ok){S.stk++;S.best=Math.max(S.best,S.stk);const g=100+Math.min(S.stk-1,5)*20;S.pts+=g;const p=document.createElement('div');p.className='plus';p.textContent='+'+g;$('card').appendChild(p);setTimeout(()=>p.remove(),1000);celebrate(el)}
+  else{S.stk=0;$('card').classList.remove('shake');void $('card').offsetWidth;$('card').classList.add('shake')}
+  if(S.mode==='redeem'&&!ok)S.items.push(mkItem(it.q));render()}
+function answerMC(oi,el){const it=S.items[S.idx];if(it.done)return;it.ans=oi;finish(it,it.q.o[oi].l===it.q.a,el)}
+$('check').onclick=()=>{const it=S.items[S.idx];if(it.ans.some(v=>v===null))return;finish(it,it.q.a.every((v,i)=>v===it.ans[i]))};
+$('next').onclick=()=>{const fr=front();if(fr>=S.items.length)summary();else{S.idx=fr;render();window.scrollTo(0,0)}};
+$('backFront').onclick=()=>{S.idx=Math.min(front(),S.items.length-1);render()};
+document.addEventListener('keydown',e=>{if(!S||$('quiz').style.display!=='block'||e.target.tagName==='SELECT')return;const it=S.items[S.idx];
+  if(/^[1-4]$/.test(e.key)&&it.q.t==='mc'&&!it.done)answerMC(it.ord[+e.key-1],$('answers').children[+e.key-1]);
+  else if(e.key==='Enter'){if(!$('next').hidden)$('next').click();else if(!$('check').hidden)$('check').click()}
+  else if(e.key==='ArrowLeft'&&S.idx>0){S.idx--;render()}else if(e.key==='ArrowRight'&&S.idx<Math.min(front(),S.items.length-1)){S.idx++;render()}});
+function ring(p){const r=50,c=2*Math.PI*r;$('ring').innerHTML=`<circle cx="60" cy="60" r="${r}" fill="none" stroke="var(--line)" stroke-width="14"/><circle cx="60" cy="60" r="${r}" fill="none" stroke="${p>=50?'var(--ok)':'var(--red)'}" stroke-width="14" stroke-linecap="round" stroke-dasharray="${c*p/100} ${c}" transform="rotate(-90 60 60)"/><text x="60" y="70" text-anchor="middle" font-family="Lalezar,sans-serif" font-size="30" fill="currentColor">${p}%</text>`}
+function summary(){show('sum');
+  if(S.mode==='main'){const n=S.items.length,ok=S.items.filter(x=>x.ok).length,wrong=S.items.filter(x=>!x.ok);S.firstWrong=wrong.map(x=>x.q);const pct=Math.round(ok/n*100);ring(pct);if(pct>=80)celebrate();
+    $('sumT').textContent=pct>=80?'Xuất sắc!':pct>=50?'Khá lắm, cố thêm chút nữa!':'Ôn thêm chút nữa nhé!';
+    $('sumP').textContent=`${S.label} · ${n} câu`;
+    $('sumS').innerHTML=`<span style="background:var(--ok)">Đúng ${ok}</span><span style="background:var(--red)">Sai ${n-ok}</span><span style="background:var(--sun);color:#3a1b00">${S.pts} điểm</span><span style="background:var(--blue)">Chuỗi dài nhất ${S.best}</span>`;
+    $('sumA').innerHTML=(wrong.length?`<button class="btn sun" id="rd">Làm lại ${wrong.length} câu sai</button>`:'')+`<button class="btn alt" id="again">Làm lại từ đầu</button><button class="btn alt" id="home2">Trang chủ</button>`;
+    $('wl').innerHTML=wrong.length?'<h3>Các câu làm sai</h3>'+wrong.map(x=>`<div class="wi"><b>Bài ${x.q.b} · ${x.q.lab}</b><span>${x.q.s[0]}</span></div>`).join(''):'';
+    if(wrong.length)$('rd').onclick=()=>{const list=$('shQ').checked?shuffle(S.firstWrong):S.firstWrong;Object.assign(S,{mode:'redeem',items:list.map(mkItem),idx:0,stk:0});show('quiz');render()};
+  }else{const att=S.items.length,n=S.firstWrong.length;ring(100);celebrate();$('sumT').textContent='Đã sửa hết các câu sai!';
+    $('sumP').textContent=`${n} câu sai được làm lại đúng sau ${att} lượt trả lời.`;
+    $('sumS').innerHTML=`<span style="background:var(--ok)">Hoàn thành ${n}/${n}</span><span style="background:var(--red)">Sai thêm ${att-n} lần</span><span style="background:var(--sun);color:#3a1b00">${S.pts} điểm</span>`;
+    $('sumA').innerHTML=`<button class="btn alt" id="again">Làm lại từ đầu</button><button class="btn alt" id="home2">Trang chủ</button>`;$('wl').innerHTML=''}
+  $('again').onclick=()=>{let list=S.pool;if($('shQ').checked)list=shuffle(list);begin(list,S.label)};
+  $('home2').onclick=()=>$('homeBtn').click();
+}
+
+renderChoices();
+function loadData(){fetch('data.json',{cache:'no-store'}).then(r=>r.json()).then(d=>{DATA=d.q;renderChoices();if(pick)$('start').disabled=false;$('hdrInfo').textContent=DATA.length+' câu · Bài 6–9'}).catch(()=>{$('choices').insertAdjacentHTML('beforebegin','<p class="note">Không tải được dữ liệu câu hỏi. Hãy tải lại trang.</p>')})}
+function unlock(){const g=$('gate');if(g)g.remove();const a=$('app');a.removeAttribute('inert');a.removeAttribute('aria-hidden');loadData()}
+if(MAT_KHAU.trim()==='')unlock();else{$('gate').hidden=false;$('gateI').focus()}
+if($('gateF'))$('gateF').addEventListener('submit',e=>{e.preventDefault();const g=$('gate');
+  if($('gateI').value===MAT_KHAU)unlock();
+  else{$('gateE').textContent='Sai mật khẩu, hãy thử lại.';$('gateI').value='';g.querySelector('form').classList.remove('shake');void g.offsetWidth;g.querySelector('form').classList.add('shake');$('gateI').focus()}});
+document.addEventListener('keydown',e=>{if($('gate')&&e.key==='Escape')e.preventDefault()},true);
+}
+</script>
+</body>
+</html>
